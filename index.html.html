@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mein Wunschzettel für Zemer</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background-color: #fffaf0; margin:0; padding:0; color:#333; }
+
+/* Passwort-Screen */
+#password-screen { display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; text-align:center; }
+#password-screen input { padding:10px; font-size:1rem; margin-top:10px; border-radius:5px; border:1px solid #ccc; }
+#password-screen button { margin-top:10px; padding:10px 20px; font-size:1rem; border:none; border-radius:5px; background-color:#b22222; color:white; cursor:pointer; }
+#password-screen button:hover { background-color:#8b1a1a; }
+#password-screen .header-img { width:80px; height:auto; margin:10px; }
+
+/* Wishlist */
+#wishlist { display:none; }
+
+header { text-align:center; padding:40px 20px 20px; background-color:#b22222; color:#fff; }
+.header-content { display:flex; justify-content:center; align-items:center; gap:20px; flex-wrap:wrap; }
+.header-text { text-align:center; color:white; }
+.header-img { width:80px; height:auto; }
+
+/* Hauptbereich */
+main { max-width:900px; margin:30px auto; padding:0 20px; }
+
+/* Wunsch-Karten */
+.wish { display:flex; flex-direction:row; align-items:center; margin-bottom:30px; padding:20px; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:transform 0.2s; position:relative; }
+.wish:hover { transform:scale(1.02); }
+.wish img { width:150px; height:auto; border-radius:12px; margin-right:20px; object-fit:cover; }
+.wish-content { flex:1; }
+.wish-content h2 { margin:0 0 10px; font-size:1.5rem; }
+.wish-content p.desc { margin:5px 0; }
+.wish-content p.price { font-weight:bold; margin:5px 0; }
+.wish-content a { display:inline-block; margin-top:10px; padding:8px 15px; background-color:#228b22; color:#fff; text-decoration:none; border-radius:8px; transition:background-color 0.2s; }
+.wish-content a:hover { background-color:#006400; }
+
+/* Kategorien */
+.Teuer { border-left:8px solid #b22222; background-color:#ffe5e5; }
+.Normal { border-left:8px solid #228b22; background-color:#e5ffe5; }
+.Random { border-left:8px solid #daa520; background-color:#fff5e5; }
+.Süß { border-left:8px solid #ff69b4; background-color:#ffe5f0; }
+
+/* Kategorie-Label */
+.wish .category-label { position:absolute; top:10px; right:15px; padding:4px 10px; border-radius:12px; font-size:0.85rem; font-weight:bold; color:white; text-transform:uppercase; }
+.Teuer .category-label { background-color:#b22222; }
+.Normal .category-label { background-color:#228b22; }
+.Random .category-label { background-color:#daa520; }
+.Süß .category-label { background-color:#ff69b4; }
+
+footer { text-align:center; margin:50px 0; color:#555; }
+</style>
+</head>
+<body>
+
+<!-- Passwort-Screen -->
+<div id="password-screen">
+  <div class="header-content">
+    <img src="https://i.postimg.cc/ryNGsRXD/1c3dd760_e9be_47a5_bfc0_e1e18f4656d1.jpg" alt="Bild links" class="header-img">
+    <div class="header-text">
+      <h2>Bitte Passwort eingeben</h2>
+      <p>Tipp: ein besonderes Datum TT.MM</p>
+    </div>
+    <img src="https://i.postimg.cc/nVGKr9bV/IMG_0904.jpg" alt="Bild rechts" class="header-img">
+  </div>
+  <input type="text" id="password-input" placeholder="Passwort">
+  <button onclick="checkPassword()">Öffnen</button>
+  <p id="error" style="color:red; display:none;">Falsches Passwort!</p>
+</div>
+
+<!-- Wishlist -->
+<div id="wishlist">
+<header>
+  <div class="header-content">
+    <img src="https://i.postimg.cc/ryNGsRXD/1c3dd760_e9be_47a5_bfc0_e1e18f4656d1.jpg" alt="Bild links" class="header-img">
+    <div class="header-text">
+      <h1>Mein Weihnachts-Wunschzettel</h1>
+      <p>Schenk mir irgendwas davon, Zemer</p>
+      <p><small>Passwort: 01.05</small></p>
+    </div>
+    <img src="https://i.postimg.cc/nVGKr9bV/IMG_0904.jpg" alt="Bild rechts" class="header-img">
+  </div>
+</header>
+
+<main>
+
+<div class="wish Teuer">
+<span class="category-label">Teuer</span>
+<img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSg5LEhIDgjH_VlTddFs-0NDqAq29wuZnnyIxj-LSXRc0Xc1247GUi5w1jnBnYHhUjT_fpak9x1EeOjsgLZ1lEzXBzP6dGTaiV7C_L69XNvfoEcA51w4zbtU15uSn6quFRiKCLWdvLB&usqp=1CAc" alt="Louis Vuitton Kartenetui">
+<div class="wish-content">
+<h2>Louis Vuitton Kartenetui</h2>
+<p class="desc">würde mich extrem freuen, erwarte aber nichts, weiß, dass es viel Geld ist.</p>
+<p class="price">Preis: 300€</p>
+<a href="https://de.louisvuitton.com/deu-de/produkte/porte-cartes-double-monogram-eclipse-014627/M62170?utm_source=google&utm_medium=cpc&utm_campaign=LV_FLG_DEU_ALWON_MIXT_MULTI_OnGoing_EC_SHOP_GSHO_MUL_DEU_EUR_NOMT_LOW_PRICE_OPPORTUNITIES&gad_source=1&gad_campaignid=21767712221&gbraid=0AAAAAD9Ru3alMYcXMnvVMfeZXmDNEMpAx&gclid=Cj0KCQiA5uDIBhDAARIsAOxj0CE6jLPAMt5VgZbDVIiMDmBZgsVUaleNdv3xKu7ORbAWJeT2btSlPtwaAkB3EALw_wcB" target="_blank">Zum Shop</a>
+</div>
+</div>
+
+<div class="wish Teuer">
+<span class="category-label">Teuer</span>
+<img src="https://www.pieper.de/media/image/58/73/20/_6299bf8f-62a4-4ece-a5da-089065d1d195_600x600@2x.jpg" alt="Kilian Angels Share Paradise">
+<div class="wish-content">
+<h2>Kilian Angels Share Paradise</h2>
+<p class="desc">ist ein geiles Parfüm, leider teuer</p>
+<p class="price">Preis: 277,99€</p>
+<a href="https://www.pieper.de/Kilian-Paris-The-Liquors-Angels-Share-Paradise-Extrait-de-Parfum-1119344.html?number=1119344&extProvId=5&extPu=75825-gaw&extCr=-&extSi=&extTg=&extLi=23069798822&keyword=&extAP=&extMT=&utm_source=google&utm_medium=shopping&utm_campaign=Pieper_DE_Shopping_Campaign_CSS_266_PMAX&gad_source=1&gad_campaignid=23073938590&gbraid=0AAAAAC8dzc8Ysmhht6QXhU8pckfFPEBWN&gclid=EAIaIQobChMI6snG7KX1kAMVNKSDBx0LawWmEAQYASABEgKx8fD_BwE" target="_blank">Zum Shop</a>
+</div>
+</div>
+
+<div class="wish Teuer">
+<span class="category-label">Teuer</span>
+<img src="https://media.cdn.kaufland.de/product-images/2048x2048/10968a9f8b2002aa9cf0902c1c622feb.webp" alt="Emporio Armani Uhr">
+<div class="wish-content">
+<h2>Emporio Armani Uhr</h2>
+<p class="desc">Ist glaub ich die von Arjun, aber feier die einfach</p>
+<p class="price">Preis: 99,99€</p>
+<a href="https://www.kaufland.de/product/404395439/?kwd=&source=pla&id_unit=390249278943&utm_source=google&utm_medium=cpc&utm_id=23219865527&gad_source=1&gad_campaignid=23214700548&gbraid=0AAAAADprSmFQbjUSB0r56ZY_ZNL4VQ9HY&gclid=EAIaIQobChMI1aGc36b1kAMVJGDBx1bPBNWEAQYGSABEgK2tPD_BwE" target="_blank">Zum Shop</a>
+</div>
+</div>
+
+<div class="wish Normal">
+<span class="category-label">Normal</span>
+<img src="https://www.hypexstore.de/cdn/shop/files/Bildschirmfoto2025-03-13um20.58.32_2.png?v=1741896209&width=1946" alt="Rimowa Iphone case">
+<div class="wish-content">
+<h2>Rimowa Iphone case</h2>
+<p class="desc">Feier die unnormal, will die unbedingt. Gib bei Vinted oder Kleinanzeigen "Rimowa Iphone 16pro" ein, aber nur mit Käuferschutz und frag ob original.</p>
+<p class="price">Preis: 50-100€</p>
+<a href="https://www.vinted.de/items/7559703363-handy-hulle-iphone-16-pro-max-rimowa?referrer=catalog" target="_blank">Zum Shop</a>
+</div>
+</div>
+
+<div class="wish Normal">
+<span class="category-label">Normal</span>
+<img src="https://themanhimself.de/cdn/shop/products/UPD-P0012-STD_uppercut-deluxe-deluxe-pomade_ae2dac68-7ff2-4097-bcf0-411cd94cb92d.jpg?v=1590332846&width=1000" alt="Uppercut Deluxe Pomade">
+<div class="wish-content">
+<h2>Uppercut Deluxe - Deluxe Pomade</h2>
+<p class="desc">Ist einfach geil für die Haare</p>
+<p class="price">Preis: 15€</p>
+<a href="https://themanhimself.de/products/uppercut-deluxe-deluxe-pomade-100g?variant=32127331139658&country=DE&currency=EUR&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&utm_source=google+ads&gad_source=1&gad_campaignid=21048061329&gbraid=0AAAAACl3VT-RAaX3V-NOlfDgvYYIs1dG0&gclid=EAIaIQobChMInMHe09_2kAMV7qWDBx29fRbJEAQYAiABEgKfTPD_BwE" target="_blank">Zum Shop</a>
+</div>
+</div>
+
+<div class="wish Normal">
+<span class="category-label">Normal</span>
+<img src="https://cdn.notinoimg.com/detail_main_lq/rituals/8719134168815_01-o/survival-kit-for-busy-men___231121.jpg" alt="Rituals Set">
+<div class="wish-content">
+<h2>Rituals Set</h2>
+<p class="desc">Such einfach ein geiles aus, was gut riecht</p>
+<p class="price">Preis: 25-70€</p>
+<a href="https://www.rituals.com/de-de/geschenke/geschenksets/homme?gad_campaignid=17121022523&gad_source=1&gbraid=0AAAAADvLiftcUAzR-IEqoA6EMQcf986rl&gclid=EAIaIQobChMIjI3D1eD2kAMVAmZBAh33Wh-IEAAYASAAEgKEL_D_BwE&utm_campaign=karma-alwayson&utm_content=search-brand-karma_na-na&utm_medium=cpc&utm_phase=conversion&utm_source=google&utm_term=de_b_the%20ritual%20of%20homme" target="_blank">Zum Shop</a>
+</div>
+</div>
+
+<div class="wish Random">
+<span class="category-label">Random</span>
+<img src="https://www.jagdbildungszentrum.de/assets/images/a/einheit-langwaffe-75e36172.jpg" alt="Mydays">
+<div class="wish-content">
+<h2>Mydays</h2>
+<p class="desc">Ist so ein Männer-Ding</p>
+<p class="price">150,99€</p>
+<a href="https://www.mydays.de/action-geschenke/schiesstraining-oberschleissheim/p/5tkj2" target="_blank">Zum Shop</a>
+</div>
+</div>
+
+<div class="wish Süß">
+<span class="category-label">Süß</span>
+<img src="https://cdn.pixabay.com/photo/2017/12/10/14/47/steak-3010343_960_720.jpg" alt="Date">
+<div class="wish-content">
+<h2>Date</h2>
+<p class="desc">Einfach ein Tag Therme Erding oder ein geiles Steak-Date oder so</p>
+<p class="price">Preis: eigene</p>
+</div>
+</div>
+
+</main>
+
+<footer>
+&copy; 2025 Mein Wunschzettel für Zemer by Mino
+</footer>
+</div>
+
+<script>
+function checkPassword() {
+    const input = document.getElementById('password-input').value.trim();
+    const screen = document.getElementById('password-screen');
+    const wishlist = document.getElementById('wishlist');
+    const error = document.getElementById('error');
+    if(input === "01.05") {
+        screen.style.display="none";
+        wishlist.style.display="block";
+        error.style.display="none";
+    } else {
+        error.style.display="block";
+    }
+}
+</script>
+
+</body>
+</html>
